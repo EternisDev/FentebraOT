@@ -16,6 +16,9 @@ DiscoverySystem = DiscoverySystem or {}
 local VIEW_X = 7 -- client game window is 15x11 -> half extents
 local VIEW_Y = 5
 local POI_TARGET = 7
+local MARKER_EFFECT = 193 -- magic effect shown (per player) on viewpoints not yet stepped on
+local TICK_MS = 250 -- fast tick so a single step on the sqm is never missed
+local MARKER_REMOVE_DELAY_MS = 1000 -- marker disappears this long after the player steps on it
 local MIN_POI_SPACING = 4
 -- bump when subarea geometry changes: stale rolled viewpoints (possibly outside the
 -- new footprint) are wiped on login; completed subareas are kept
@@ -593,7 +596,22 @@ local function enterSubarea(player, subId, def)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("You have entered %s. Exploration in progress: %d/%d viewpoints found.", def.name, session.foundCount, POI_TARGET))
 end
 
+-- Effect 193 loops forever on the client, so it is sent ONCE per viewpoint (when it enters
+-- the player's view) and explicitly removed (Position:removeMagicEffect, per player).
+local function clearMarkers(player, session)
+	if session and session.shown and session.pois then
+		for i, _ in pairs(session.shown) do
+			local p = session.pois[i]
+			if p then
+				Position(p.x, p.y, p.z):removeMagicEffect(MARKER_EFFECT, player)
+			end
+		end
+		session.shown = {}
+	end
+end
+
 local function leaveSubarea(player, session)
+	clearMarkers(player, session)
 	sessions[player:getGuid()] = nil
 	player:sendDiscoveryCurrentArea(0)
 	player:sendDiscoveryExploring(0)
@@ -636,15 +654,47 @@ function DiscoverySystem.markComplete(player, subId)
 	return #ids
 end
 
+-- per-player marker: only this player sees effect 193 on viewpoints HE has not stepped on yet
+-- (Position:sendMagicEffect(effect, player) sends the effect to that player only)
+local function showViewpointMarkers(player, session, pos)
+	session.shown = session.shown or {}
+	for i, p in ipairs(session.pois) do
+		if not p.found then
+			local inView = p.z == pos.z and math.abs(p.x - pos.x) <= VIEW_X + 1 and math.abs(p.y - pos.y) <= VIEW_Y + 1
+			if inView and not session.shown[i] then
+				session.shown[i] = true
+				Position(p.x, p.y, p.z):sendMagicEffect(MARKER_EFFECT, player)
+			elseif not inView and session.shown[i] then
+				-- allow a fresh send when it comes back into view
+				session.shown[i] = nil
+				Position(p.x, p.y, p.z):removeMagicEffect(MARKER_EFFECT, player)
+			end
+		end
+	end
+end
+
 local function checkViewpoints(player, session)
 	local pos = player:getPosition()
 	local foundNow = false
-	for _, p in ipairs(session.pois) do
-		if not p.found and p.z == pos.z and math.abs(p.x - pos.x) <= VIEW_X and math.abs(p.y - pos.y) <= VIEW_Y then
+	for i, p in ipairs(session.pois) do
+		-- must STEP on the exact sqm (not just see it)
+		if not p.found and p.z == pos.z and p.x == pos.x and p.y == pos.y then
 			p.found = true
 			session.foundCount = session.foundCount + 1
 			foundNow = true
-			Position(p.x, p.y, p.z):sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
+			if session.shown then
+				session.shown[i] = nil
+			end
+			-- remove the looping marker MARKER_REMOVE_DELAY_MS after stepping on it
+			local playerId, px, py, pz = player:getId(), p.x, p.y, p.z
+			addEvent(function()
+				local target = Player(playerId)
+				logger.info("[disco] removing marker {} at {},{},{} (player found: {})", MARKER_EFFECT, px, py, pz, target ~= nil)
+				if target then
+					Position(px, py, pz):removeMagicEffect(MARKER_EFFECT, target)
+				end
+			end, MARKER_REMOVE_DELAY_MS)
+			Position(p.x, p.y, p.z):sendMagicEffect(CONST_ME_FIREWORK_YELLOW, player)
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("You have discovered a viewpoint! (%d/%d)", session.foundCount, POI_TARGET))
 			-- Echo Warden: each discovered viewpoint may ARM a world-wide pending echo
 			-- (released later at some eligible kill anywhere - see echo_warden.lua)
@@ -678,6 +728,9 @@ function DiscoverySystem.tick(player)
 	end
 	if session and not session.completed then
 		checkViewpoints(player, session)
+		if not session.completed then
+			showViewpointMarkers(player, session, player:getPosition())
+		end
 	end
 end
 
@@ -731,6 +784,20 @@ function DiscoverySystem.status(player)
 	return lines
 end
 
+-- Debug: the player's currently rolled viewpoints (active session only).
+-- Returns { subId = n, name = "...", pois = { {x, y, z, found}, ... } } or nil.
+function DiscoverySystem.getSessionPois(player)
+	local session = sessions[player:getGuid()]
+	if not session or not session.pois then
+		return nil
+	end
+	local pois = {}
+	for _, p in ipairs(session.pois) do
+		pois[#pois + 1] = { x = p.x, y = p.y, z = p.z, found = p.found }
+	end
+	return { subId = session.subId, name = session.def and session.def.name or "?", pois = pois }
+end
+
 function DiscoverySystem.dumpPois(player)
 	local session = sessions[player:getGuid()]
 	if session and session.pois then
@@ -749,7 +816,7 @@ function discoveryTick.onThink(interval)
 	return true
 end
 
-discoveryTick:interval(1000)
+discoveryTick:interval(TICK_MS)
 discoveryTick:register()
 
 local discoveryLogin = CreatureEvent("DiscoverySystemLogin")

@@ -7,14 +7,51 @@
 --   /disco reset              -> wipe your discovery progress
 --   /disco tp                 -> teleport to Thais City (pilot subarea)
 --   /disco poi                -> reveal your current rolled viewpoints in the server log
+--   /disco goto               -> modal (Atras / Siguiente / Cerrar) that teleports to each active viewpoint
 --   /disco donate <areaId> <gold> -> donate to a MAIN area (goal = boost scheduled)
 --   /disco donations          -> pools + boost states (scheduled / active until)
 --   /disco ss                 -> simulate the server-save boundary (activate/expire boosts)
 
 local talkaction = TalkAction("/disco")
 
+-- Modal navigator over the player's active viewpoints (/disco goto):
+-- every click teleports to the previous / next viewpoint and reopens the window.
+local function openViewpointModal(player, index)
+	local data = DiscoverySystem.getSessionPois(player)
+	if not data or #data.pois == 0 then
+		player:sendCancelMessage("[disco] no active discovery session (enter a subarea first).")
+		return
+	end
+
+	local total = #data.pois
+	index = ((index - 1) % total) + 1 -- wrap around
+	local poi = data.pois[index]
+	player:teleportTo(Position(poi.x, poi.y, poi.z))
+	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+
+	local window = ModalWindow({
+		title = "Discovery Viewpoints",
+		message = string.format("%s (%d)\nViewpoint %d/%d\nPos: %d, %d, %d%s", data.name, data.subId, index, total, poi.x, poi.y, poi.z, poi.found and "\n(already found)" or ""),
+	})
+	window:addButton("Atras", function(p)
+		openViewpointModal(p, index - 1)
+	end)
+	window:addButton("Siguiente", function(p)
+		openViewpointModal(p, index + 1)
+	end)
+	window:addButton("Cerrar")
+	window:setDefaultEnterButton(1)
+	window:setDefaultEscapeButton(2)
+	window:sendToPlayer(player)
+end
+
 function talkaction.onSay(player, words, param)
 	local arg = (param or ""):trim():lower()
+
+	if arg == "goto" then
+		openViewpointModal(player, 1)
+		return true
+	end
 
 	if arg == "reset" then
 		DiscoverySystem.reset(player)
