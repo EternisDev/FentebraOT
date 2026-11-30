@@ -28,13 +28,13 @@
 		<attribute key="effect" type="skill" value="critical" bonus="500" chance="500" />
 		<attribute key="item" value="11444" count="20" />
 	</imbuement>
-	<imbuement name="Strike" base="2" category="3" iconid="2" premium="1" storage="0" scrollid="51742">
+	<imbuement name="Strike" base="2" category="3" iconid="2" premium="0" storage="0" scrollid="51742">
 		<attribute key="description" value="Raises crit hit damage by 15% and crit hit chance by 5%." />
 		<attribute key="effect" type="skill" value="critical" bonus="1500" chance="500" />
 		<attribute key="item" value="11444" count="20" />
 		<attribute key="item" value="10311" count="25" />
 	</imbuement>
-	<imbuement name="Strike" base="3" category="3" iconid="3" premium="1" storage="50501" scrollid="51462">
+	<imbuement name="Strike" base="3" category="3" iconid="3" premium="0" storage="50501" scrollid="51462">
 		<attribute key="description" value="Raises crit hit damage by 40% and crit hit chance by 5%." />
 		<attribute key="effect" type="skill" value="critical" bonus="4000" chance="500" />
 		<attribute key="item" value="11444" count="20" />
@@ -46,13 +46,13 @@
 		<attribute key="effect" type="damage" combat="death" value="10" />
 		<attribute key="item" value="11484" count="25" />
 	</imbuement>
-	<imbuement name="Reap" base="2" subgroup=" (Death)" category="0" iconid="5" premium="1" storage="0" scrollid="51738">
+	<imbuement name="Reap" base="2" subgroup=" (Death)" category="0" iconid="5" premium="0" storage="0" scrollid="51738">
 		<attribute key="description" value="Converts 25% of the physical damage to death damage." />
 		<attribute key="effect" type="damage" combat="death" value="25" />
 		<attribute key="item" value="11484" count="25" />
 		<attribute key="item" value="9647" count="20" />
 	</imbuement>
-	<imbuement name="Reap" base="3" subgroup=" (Death)" category="0" iconid="6" premium="1" storage="50488" scrollid="51458">
+	<imbuement name="Reap" base="3" subgroup=" (Death)" category="0" iconid="6" premium="0" storage="50488" scrollid="51458">
 		<attribute key="description" value="Converts 50% of the physical damage to death damage." />
 		<attribute key="effect" type="damage" combat="death" value="50" />
 		<attribute key="item" value="11484" count="25" />
@@ -64,13 +64,13 @@
 		<attribute key="effect" type="damage" combat="earth" value="10" />
 		<attribute key="item" value="9686" count="25" />
 	</imbuement>
-	<imbuement name="Venom" base="2" subgroup=" (Earth)" category="0" iconid="8" premium="1" storage="0" scrollid="51745">
+	<imbuement name="Venom" base="2" subgroup=" (Earth)" category="0" iconid="8" premium="0" storage="0" scrollid="51745">
 		<attribute key="description" value="Converts 25% of the physical damage to earth damage." />
 		<attribute key="effect" type="damage" combat="earth" value="25" />
 		<attribute key="item" value="9686" count="25" />
 		<attribute key="item" value="9640" count="20" />
 	</imbuement>
-	<imbuement name="Venom" base="3" subgroup=" (Earth)" category="0" iconid="9" premium="1" storage="50492" scrollid="51465">
+	<imbuement name="Venom" base="3" subgroup=" (Earth)" category="0" iconid="9" premium="0" storage="50492" scrollid="51465">
 		<attribute key="description" value="Converts 50% of the physical damage to earth damage." />
 		<attribute key="effect" type="damage" combat="earth" value="50" />
 		<attribute key="item" value="9686" count="25" />
@@ -82,13 +82,13 @@
 		<attribute key="effect" type="damage" combat="energy" value="10" />
 		<attribute key="item" value="18993" count="25" />
 	</imbuement>
-	<imbuement name="Electrify" base="2" subgroup=" (Energy)" category="0" iconid="11" premium="1" storage="0" scrollid="51730">
+	<imbuement name="Electrify" base="2" subgroup=" (Energy)" category="0" iconid="11" premium="0" storage="0" scrollid="51730">
 		<attribute key="description" value="Converts 25% of the physical damage to energy damage." />
 		<attribute key="effect" type="damage" combat="energy" value="25" />
 		<attribute key="item" value="18993" count="25" />
 		<attribute key="item" value="21975" count="5" />
 	</imbuement>
-	<imbuement name="Electrify" base="3" subgroup=" (Energy)" category="0" iconid="12" premium="1" storage="50490" scrollid="51450">
+	<imbuement name="Electrify" base="3" subgroup=" (Energy)" category="0" iconid="12" premium="0" storage="50490" scrollid="51450">
 		<attribute key="description" value="Converts 50% of the physical damage to energy damage." />
 		<attribute key="effect" type="damage" combat="energy" value="50" />
 		<attribute key="item" value="18993" count="25" />
@@ -100,13 +100,13 @@
 		<attribute key="effect" type="damage" combat="fire" value="10" />
 		<attribute key="item" value="9636" count="25" />
 	</imbuement>
-	<imbuement name="Scorch" base="2" subgroup=" (Fire)" category="0" iconid="14" premium="1" storage="0" scrollid="51739">
+	<imbuement name="Scorch" base="2" subgroup=" (Fire)" category="0" iconid="14" premium="0" storage="0" scrollid="51739">
 		<attribute key="description" value="Converts 25% of the physical damage to fire damage." />
 		<attribute key="effect" type="damage" combat="fire" value="25" />
 		<attribute key="item" value="9636" count="25" />
 		<attribute key="item" value="5920" count="5" />
 	</imbuement>
-	<imbuement name="Scorch" base="3" subgroup=" (Fire)" category="0" iconid="15" premium="1" storage="50494" scrollid="51459">
+	<imbuement name="Scorch" base="3" subgroup=" (Fire)" category="0" iconid="15" premium="0" storage="50494" scrollid="51459">
 		<attribute key="description" value="Converts 50% of the physical damage to fire damage." />
 		<attribute key="effect" type="damage" combat="fire" value="50" />
 		<attribute key="item" value="9636" count="25" />
@@ -118,13 +118,13 @@
 		<attribute key="effect" type="damage" combat="ice" value="10" />
 		<attribute key="item" value="9661" count="25" />
 	</imbuement>
-	<imbuement name="Frost" base="2" subgroup=" (Ice)" category="0" iconid="20" premium="1" storage="0" scrollid="51733">
+	<imbuement name="Frost" base="2" subgroup=" (Ice)" category="0" iconid="20" premium="0" storage="0" scrollid="51733">
 		<attribute key="description" value="Converts 25% of the physical damage to ice damage." />
 		<attribute key="effect" type="damage" combat="ice" value="25" />
 		<attribute key="item" value="9661" count="25" />
 		<attribute key="item" value="21801" count="10" />
 	</imbuement>
-	<imbuement name="Frost" base="3" subgroup=" (Ice)" category="0" iconid="21" premium="1" storage="50496" scrollid="51453">
+	<imbuement name="Frost" base="3" subgroup=" (Ice)" category="0" iconid="21" premium="0" storage="50496" scrollid="51453">
 		<attribute key="description" value="Converts 50% of the physical damage to ice damage." />
 		<attribute key="effect" type="damage" combat="ice" value="50" />
 		<attribute key="item" value="9661" count="25" />
@@ -136,13 +136,13 @@
 		<attribute key="effect" type="reduction" combat="death" value="2" />
 		<attribute key="item" value="11466" count="25" />
 	</imbuement>
-	<imbuement name="Lich Shroud" base="2" category="4" iconid="26" premium="1" storage="0" scrollid="51734">
+	<imbuement name="Lich Shroud" base="2" category="4" iconid="26" premium="0" storage="0" scrollid="51734">
 		<attribute key="description" value="Reduces death damage by 5%." />
 		<attribute key="effect" type="reduction" combat="death" value="5" />
 		<attribute key="item" value="11466" count="25" />
 		<attribute key="item" value="22007" count="20" />
 	</imbuement>
-	<imbuement name="Lich Shroud" base="3" category="4" iconid="27" premium="1" storage="50488" scrollid="51454">
+	<imbuement name="Lich Shroud" base="3" category="4" iconid="27" premium="0" storage="50488" scrollid="51454">
 		<attribute key="description" value="Reduces death damage by 10%." />
 		<attribute key="effect" type="reduction" combat="death" value="10" />
 		<attribute key="item" value="11466" count="25" />
@@ -154,13 +154,13 @@
 		<attribute key="effect" type="reduction" combat="earth" value="3" />
 		<attribute key="item" value="17823" count="25" />
 	</imbuement>
-	<imbuement name="Snake Skin" base="2" category="5" iconid="29" premium="1" storage="0" scrollid="51741">
+	<imbuement name="Snake Skin" base="2" category="5" iconid="29" premium="0" storage="0" scrollid="51741">
 		<attribute key="description" value="Reduces earth damage by 8%." />
 		<attribute key="effect" type="reduction" combat="earth" value="8" />
 		<attribute key="item" value="17823" count="25" />
 		<attribute key="item" value="9694" count="20" />
 	</imbuement>
-	<imbuement name="Snake Skin" base="3" category="5" iconid="30" premium="1" storage="50492" scrollid="51461">
+	<imbuement name="Snake Skin" base="3" category="5" iconid="30" premium="0" storage="50492" scrollid="51461">
 		<attribute key="description" value="Reduces earth damage by 15%." />
 		<attribute key="effect" type="reduction" combat="earth" value="15" />
 		<attribute key="item" value="17823" count="25" />
@@ -172,13 +172,13 @@
 		<attribute key="effect" type="reduction" combat="energy" value="3" />
 		<attribute key="item" value="9644" count="20" />
 	</imbuement>
-	<imbuement name="Cloud Fabric" base="2" category="8" iconid="32" premium="1" storage="0" scrollid="51727">
+	<imbuement name="Cloud Fabric" base="2" category="8" iconid="32" premium="0" storage="0" scrollid="51727">
 		<attribute key="description" value="Reduces energy damage by 8%." />
 		<attribute key="effect" type="reduction" combat="energy" value="8" />
 		<attribute key="item" value="9644" count="20" />
 		<attribute key="item" value="14079" count="15" />
 	</imbuement>
-	<imbuement name="Cloud Fabric" base="3" category="8" iconid="33" premium="1" storage="50490" scrollid="51447">
+	<imbuement name="Cloud Fabric" base="3" category="8" iconid="33" premium="0" storage="50490" scrollid="51447">
 		<attribute key="description" value="Reduces energy damage by 15%." />
 		<attribute key="effect" type="reduction" combat="energy" value="15" />
 		<attribute key="item" value="9644" count="20" />
@@ -190,13 +190,13 @@
 		<attribute key="effect" type="reduction" combat="fire" value="3" />
 		<attribute key="item" value="5877" count="20" />
 	</imbuement>
-	<imbuement name="Dragon Hide" base="2" category="6" iconid="35" premium="1" storage="0" scrollid="51729">
+	<imbuement name="Dragon Hide" base="2" category="6" iconid="35" premium="0" storage="0" scrollid="51729">
 		<attribute key="description" value="Reduces fire damage by 8%." />
 		<attribute key="effect" type="reduction" combat="fire" value="8" />
 		<attribute key="item" value="5877" count="20" />
 		<attribute key="item" value="16131" count="10" />
 	</imbuement>
-	<imbuement name="Dragon Hide" base="3" category="6" iconid="36" premium="1" storage="50494" scrollid="51449">
+	<imbuement name="Dragon Hide" base="3" category="6" iconid="36" premium="0" storage="50494" scrollid="51449">
 		<attribute key="description" value="Reduces fire damage by 15%." />
 		<attribute key="effect" type="reduction" combat="fire" value="15" />
 		<attribute key="item" value="5877" count="20" />
@@ -208,13 +208,13 @@
 		<attribute key="effect" type="reduction" combat="holy" value="3" />
 		<attribute key="item" value="9639" count="25" />
 	</imbuement>
-	<imbuement name="Demon Presence" base="2" category="9" iconid="38" premium="1" storage="0" scrollid="51728">
+	<imbuement name="Demon Presence" base="2" category="9" iconid="38" premium="0" storage="0" scrollid="51728">
 		<attribute key="description" value="Reduces holy damage by 8%." />
 		<attribute key="effect" type="reduction" combat="holy" value="8" />
 		<attribute key="item" value="9639" count="25" />
 		<attribute key="item" value="9638" count="25" />
 	</imbuement>
-	<imbuement name="Demon Presence" base="3" category="9" iconid="39" premium="1" storage="50498" scrollid="51448">
+	<imbuement name="Demon Presence" base="3" category="9" iconid="39" premium="0" storage="50498" scrollid="51448">
 		<attribute key="description" value="Reduces holy damage by 15%." />
 		<attribute key="effect" type="reduction" combat="holy" value="15" />
 		<attribute key="item" value="9639" count="25" />
@@ -226,13 +226,13 @@
 		<attribute key="effect" type="reduction" combat="ice" value="3" />
 		<attribute key="item" value="10295" count="25" />
 	</imbuement>
-	<imbuement name="Quara Scale" base="2" category="7" iconid="41" premium="1" storage="0" scrollid="51737">
+	<imbuement name="Quara Scale" base="2" category="7" iconid="41" premium="0" storage="0" scrollid="51737">
 		<attribute key="description" value="Reduces ice damage by 8%." />
 		<attribute key="effect" type="reduction" combat="ice" value="8" />
 		<attribute key="item" value="10295" count="25" />
 		<attribute key="item" value="10307" count="15" />
 	</imbuement>
-	<imbuement name="Quara Scale" base="3" category="7" iconid="42" premium="1" storage="50496" scrollid="51457">
+	<imbuement name="Quara Scale" base="3" category="7" iconid="42" premium="0" storage="50496" scrollid="51457">
 		<attribute key="description" value="Reduces ice damage by 15%." />
 		<attribute key="effect" type="reduction" combat="ice" value="15" />
 		<attribute key="item" value="10295" count="25" />
@@ -244,13 +244,13 @@
 		<attribute key="effect" type="skill" value="lifeleech" bonus="500" chance="100" />
 		<attribute key="item" value="9685" count="25" />
 	</imbuement>
-	<imbuement name="Vampirism" base="2" category="1" iconid="47" premium="1" storage="0" scrollid="51744">
+	<imbuement name="Vampirism" base="2" category="1" iconid="47" premium="0" storage="0" scrollid="51744">
 		<attribute key="description" value="Converts 10% of damage to HP with a chance of 100%." />
 		<attribute key="effect" type="skill" value="lifeleech" bonus="1000" chance="100" />
 		<attribute key="item" value="9685" count="25" />
 		<attribute key="item" value="9633" count="15" />
 	</imbuement>
-	<imbuement name="Vampirism" base="3" category="1" iconid="48" premium="1" storage="50488" scrollid="51464">
+	<imbuement name="Vampirism" base="3" category="1" iconid="48" premium="0" storage="50488" scrollid="51464">
 		<attribute key="description" value="Converts 25% of damage to HP with a chance of 100%." />
 		<attribute key="effect" type="skill" value="lifeleech" bonus="2500" chance="100" />
 		<attribute key="item" value="9685" count="25" />
@@ -262,13 +262,13 @@
 		<attribute key="effect" type="skill" value="manaleech" bonus="300" chance="100" />
 		<attribute key="item" value="11492" count="25" />
 	</imbuement>
-	<imbuement name="Void" base="2" category="2" iconid="50" premium="1" storage="0" scrollid="51747">
+	<imbuement name="Void" base="2" category="2" iconid="50" premium="0" storage="0" scrollid="51747">
 		<attribute key="description" value="Converts 5% of damage to MP with a chance of 100%." />
 		<attribute key="effect" type="skill" value="manaleech" bonus="500" chance="100" />
 		<attribute key="item" value="11492" count="25" />
 		<attribute key="item" value="20200" count="25" />
 	</imbuement>
-	<imbuement name="Void" base="3" category="2" iconid="51" premium="1" storage="50494" scrollid="51467">
+	<imbuement name="Void" base="3" category="2" iconid="51" premium="0" storage="50494" scrollid="51467">
 		<attribute key="description" value="Converts 8% of damage to MP with a chance of 100%." />
 		<attribute key="effect" type="skill" value="manaleech" bonus="800" chance="100" />
 		<attribute key="item" value="11492" count="25" />
@@ -280,13 +280,13 @@
 		<attribute key="effect" type="skill" value="axe" bonus="1" />
 		<attribute key="item" value="10196" count="20" />
 	</imbuement>
-	<imbuement name="Chop" base="2" category="11" iconid="53" premium="1" storage="0" scrollid="51726">
+	<imbuement name="Chop" base="2" category="11" iconid="53" premium="0" storage="0" scrollid="51726">
 		<attribute key="description" value="Raises axe fighting skill by 2." />
 		<attribute key="effect" type="skill" value="axe" bonus="2" />
 		<attribute key="item" value="10196" count="20" />
 		<attribute key="item" value="11447" count="25" />
 	</imbuement>
-	<imbuement name="Chop" base="3" category="11" iconid="54" premium="1" storage="50492" scrollid="51446">
+	<imbuement name="Chop" base="3" category="11" iconid="54" premium="0" storage="50492" scrollid="51446">
 		<attribute key="description" value="Raises axe fighting skill by 4." />
 		<attribute key="effect" type="skill" value="axe" bonus="4" />
 		<attribute key="item" value="10196" count="20" />
@@ -298,13 +298,13 @@
 		<attribute key="effect" type="skill" value="club" bonus="1" />
 		<attribute key="item" value="9657" count="20" />
 	</imbuement>
-	<imbuement name="Bash" base="2" category="13" iconid="56" premium="1" storage="0" scrollid="51724">
+	<imbuement name="Bash" base="2" category="13" iconid="56" premium="0" storage="0" scrollid="51724">
 		<attribute key="description" value="Raises club fighting skill by 2." />
 		<attribute key="effect" type="skill" value="club" bonus="2" />
 		<attribute key="item" value="9657" count="20" />
 		<attribute key="item" value="22189" count="15" />
 	</imbuement>
-	<imbuement name="Bash" base="3" category="13" iconid="57" premium="1" storage="50492" scrollid="51444">
+	<imbuement name="Bash" base="3" category="13" iconid="57" premium="0" storage="50492" scrollid="51444">
 		<attribute key="description" value="Raises club fighting skill by 4." />
 		<attribute key="effect" type="skill" value="club" bonus="4" />
 		<attribute key="item" value="9657" count="20" />
@@ -316,13 +316,13 @@
 		<attribute key="effect" type="skill" value="distance" bonus="1" />
 		<attribute key="item" value="11464" count="25" />
 	</imbuement>
-	<imbuement name="Precision" base="2" category="15" iconid="59" premium="1" storage="0" scrollid="51735">
+	<imbuement name="Precision" base="2" category="15" iconid="59" premium="0" storage="0" scrollid="51735">
 		<attribute key="description" value="Raises distance fighting skill by 2." />
 		<attribute key="effect" type="skill" value="distance" bonus="2" />
 		<attribute key="item" value="11464" count="25" />
 		<attribute key="item" value="18994" count="20" />
 	</imbuement>
-	<imbuement name="Precision" base="3" category="15" iconid="60" premium="1" storage="50498" scrollid="51455">
+	<imbuement name="Precision" base="3" category="15" iconid="60" premium="0" storage="50498" scrollid="51455">
 		<attribute key="description" value="Raises distance fighting skill by 4." />
 		<attribute key="effect" type="skill" value="distance" bonus="4" />
 		<attribute key="item" value="11464" count="25" />
@@ -334,13 +334,13 @@
 		<attribute key="effect" type="skill" value="fist" bonus="1" />
 		<attribute key="item" value="10281" count="25" />
 	</imbuement>
-	<imbuement name="Punch" base="2" category="18" iconid="62" premium="1" storage="0" scrollid="51736">
+	<imbuement name="Punch" base="2" category="18" iconid="62" premium="0" storage="0" scrollid="51736">
 		<attribute key="description" value="Raises fist fighting skill by 2." />
 		<attribute key="effect" type="skill" value="fist" bonus="2" />
 		<attribute key="item" value="10281" count="25" />
 		<attribute key="item" value="11489" count="20" />
 	</imbuement>
-	<imbuement name="Punch" base="3" category="18" iconid="63" premium="1" storage="50490" scrollid="51456">
+	<imbuement name="Punch" base="3" category="18" iconid="63" premium="0" storage="50490" scrollid="51456">
 		<attribute key="description" value="Raises fist fighting skill by 4." />
 		<attribute key="effect" type="skill" value="fist" bonus="4" />
 		<attribute key="item" value="10281" count="25" />
@@ -352,13 +352,13 @@
 		<attribute key="effect" type="skill" value="magicpoints" bonus="1" />
 		<attribute key="item" value="9635" count="25" />
 	</imbuement>
-	<imbuement name="Epiphany" base="2" category="16" iconid="65" premium="1" storage="0" scrollid="51731">
+	<imbuement name="Epiphany" base="2" category="16" iconid="65" premium="0" storage="0" scrollid="51731">
 		<attribute key="description" value="Raises magic level by 2." />
 		<attribute key="effect" type="skill" value="magicpoints" bonus="2" />
 		<attribute key="item" value="9635" count="25" />
 		<attribute key="item" value="11452" count="15" />
 	</imbuement>
-	<imbuement name="Epiphany" base="3" category="16" iconid="66" premium="1" storage="50501" scrollid="51451">
+	<imbuement name="Epiphany" base="3" category="16" iconid="66" premium="0" storage="50501" scrollid="51451">
 		<attribute key="description" value="Raises magic level by 4." />
 		<attribute key="effect" type="skill" value="magicpoints" bonus="4" />
 		<attribute key="item" value="9635" count="25" />
@@ -370,13 +370,13 @@
 		<attribute key="effect" type="skill" value="shield" bonus="1" />
 		<attribute key="item" value="9641" count="20" />
 	</imbuement>
-	<imbuement name="Blockade" base="2" category="14" iconid="68" premium="1" storage="0" scrollid="51725">
+	<imbuement name="Blockade" base="2" category="14" iconid="68" premium="0" storage="0" scrollid="51725">
 		<attribute key="description" value="Raises shielding skill by 2." />
 		<attribute key="effect" type="skill" value="shield" bonus="2" />
 		<attribute key="item" value="9641" count="20" />
 		<attribute key="item" value="11703" count="25" />
 	</imbuement>
-	<imbuement name="Blockade" base="3" category="14" iconid="69" premium="1" storage="50496" scrollid="51445">
+	<imbuement name="Blockade" base="3" category="14" iconid="69" premium="0" storage="50496" scrollid="51445">
 		<attribute key="description" value="Raises shielding skill by 4." />
 		<attribute key="effect" type="skill" value="shield" bonus="4" />
 		<attribute key="item" value="9641" count="20" />
@@ -388,13 +388,13 @@
 		<attribute key="effect" type="skill" value="sword" bonus="1" />
 		<attribute key="item" value="9691" count="25" />
 	</imbuement>
-	<imbuement name="Slash" base="2" category="12" iconid="71" premium="1" storage="0" scrollid="51740">
+	<imbuement name="Slash" base="2" category="12" iconid="71" premium="0" storage="0" scrollid="51740">
 		<attribute key="description" value="Raises sword fighting skill by 2." />
 		<attribute key="effect" type="skill" value="sword" bonus="2" />
 		<attribute key="item" value="9691" count="25" />
 		<attribute key="item" value="21202" count="25" />
 	</imbuement>
-	<imbuement name="Slash" base="3" category="12" iconid="72" premium="1" storage="50492" scrollid="51460">
+	<imbuement name="Slash" base="3" category="12" iconid="72" premium="0" storage="50492" scrollid="51460">
 		<attribute key="description" value="Raises sword fighting skill by 4." />
 		<attribute key="effect" type="skill" value="sword" bonus="4" />
 		<attribute key="item" value="9691" count="25" />
@@ -406,13 +406,13 @@
 		<attribute key="effect" type="speed" value="10" />
 		<attribute key="item" value="17458" count="15" />
 	</imbuement>
-	<imbuement name="Swiftness" base="2" category="10" iconid="74" premium="1" storage="0" scrollid="51743">
+	<imbuement name="Swiftness" base="2" category="10" iconid="74" premium="0" storage="0" scrollid="51743">
 		<attribute key="description" value="Raises walking speed by 15." />
 		<attribute key="effect" type="speed" value="15" />
 		<attribute key="item" value="17458" count="15" />
 		<attribute key="item" value="10302" count="25" />
 	</imbuement>
-	<imbuement name="Swiftness" base="3" category="10" iconid="75" premium="1" storage="50490" scrollid="51463">
+	<imbuement name="Swiftness" base="3" category="10" iconid="75" premium="0" storage="50490" scrollid="51463">
 		<attribute key="description" value="Raises walking speed by 30." />
 		<attribute key="effect" type="speed" value="30" />
 		<attribute key="item" value="17458" count="15" />
@@ -424,13 +424,13 @@
 		<attribute key="effect" type="capacity" value="3" />
 		<attribute key="item" value="25694" count="20" />
 	</imbuement>
-	<imbuement name="Featherweight" base="2" category="17" iconid="77" premium="1" storage="0" scrollid="51732">
+	<imbuement name="Featherweight" base="2" category="17" iconid="77" premium="0" storage="0" scrollid="51732">
 		<attribute key="description" value="Raises capacity by 8." />
 		<attribute key="effect" type="capacity" value="8" />
 		<attribute key="item" value="25694" count="20" />
 		<attribute key="item" value="25702" count="10" />
 	</imbuement>
-	<imbuement name="Featherweight" base="3" category="17" iconid="78" premium="1" storage="0" scrollid="51452">
+	<imbuement name="Featherweight" base="3" category="17" iconid="78" premium="0" storage="0" scrollid="51452">
 		<attribute key="description" value="Raises capacity by 15." />
 		<attribute key="effect" type="capacity" value="15" />
 		<attribute key="item" value="25694" count="20" />
@@ -442,13 +442,13 @@
 		<attribute key="effect" type="vibrancy" chance="15" />
 		<attribute key="item" value="22053" count="20" />
 	</imbuement>
-	<imbuement name="Vibrancy" base="2" category="19" iconid="80" premium="1" storage="0" scrollid="51746">
+	<imbuement name="Vibrancy" base="2" category="19" iconid="80" premium="0" storage="0" scrollid="51746">
 		<attribute key="description" value="deflects PvP paralysis, removes paralysis with a chance of 25%." />
 		<attribute key="effect" type="vibrancy" chance="25" />
 		<attribute key="item" value="22053" count="20" />
 		<attribute key="item" value="23507" count="15" />
 	</imbuement>
-	<imbuement name="Vibrancy" base="3" category="19" iconid="81" premium="1" storage="46317" scrollid="51466">
+	<imbuement name="Vibrancy" base="3" category="19" iconid="81" premium="0" storage="46317" scrollid="51466">
 		<attribute key="description" value="deflects PvP paralysis, removes paralysis with a chance of 50%." />
 		<attribute key="effect" type="vibrancy" chance="50" />
 		<attribute key="item" value="22053" count="20" />

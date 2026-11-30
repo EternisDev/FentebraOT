@@ -22,7 +22,7 @@ toggleMaintainMode = false
 --- Message displayed during maintenance mode.
 -- Should inform the expected downtime or resumption details succinctly.
 -- @field [parent=#global] #string maintainModeMessage an empty string by default, set a custom message if needed.
-maintainModeMessage = ""
+maintainModeMessage = "We are undergoing maintenance and will be back as soon as possible. Thank you for your patience. More information: https://fentebra-global.com/?maintenance"
 
 -- World settings (This information will be loaded from the 'worlds' database table as well)
 -- NOTE: World id is 1 as default, new worlds must have different ids always greater than 1
@@ -36,26 +36,26 @@ worldLocation = "South America"
 -- NOTE: removeBeginningWeaponAmmunition: spears, arrows, bolt have endless ammo (allows training for paladins)
 -- NOTE: refundManaOnBeginningWeapons: wand of vortex and snakebite refund mana used (allows training for mages)
 hotkeyAimbotEnabled = true
-protectionLevel = 7
-pzLocked = 60 * 1000
+protectionLevel = 50
+pzLocked = 25 * 1000
 removeChargesFromRunes = true
 removeChargesFromPotions = true
 removeWeaponAmmunition = true
 removeWeaponCharges = true
 removeBeginningWeaponAmmunition = true
-refundBeginningWeaponMana = false
-timeToDecreaseFrags = 24 * 60 * 60 * 1000
-whiteSkullTime = 15 * 60 * 1000
+refundBeginningWeaponMana = true
+timeToDecreaseFrags = 6 * 60 * 60 * 1000
+whiteSkullTime = 12 * 60 * 1000
 stairJumpExhaustion = 2 * 1000
 experienceByKillingPlayers = false
 expFromPlayersLevelRange = 75
-dayKillsToRedSkull = 3
-weekKillsToRedSkull = 5
-monthKillsToRedSkull = 10
-redSkullDuration = 1
-blackSkullDuration = 3
-orangeSkullDuration = 7
-blackSkulledDeathHealth = 40
+dayKillsToRedSkull = 7
+weekKillsToRedSkull = 14
+monthKillsToRedSkull = 21
+redSkullDuration = 5
+blackSkullDuration = 14
+orangeSkullDuration = 5
+blackSkulledDeathHealth = 1
 blackSkulledDeathMana = 0
 fieldOwnershipDuration = 5 * 1000
 loginProtectionPeriod = 10 * 1000
@@ -66,15 +66,15 @@ loginProtectionPeriod = 10 * 1000
 -- guildWarsMinimunFrags: Minimum frags required to initiate a guild war.
 -- levelToFormGuild: Minimum level required to create a guild.
 -- createGuildOnlyPremium: Only premium players can create guilds.
-ingameGuildManagement = true
+ingameGuildManagement = false
 toggleGuildWars = false
 guildWarsDefaultFrags = 100
 guildWarsMinimunFrags = 10
 levelToFormGuild = 8
-createGuildOnlyPremium = true
+createGuildOnlyPremium = false
 
 -- Clean system
-cleanProtectionZones = false
+cleanProtectionZones = true
 
 -- Connection Config
 -- NOTE: allowOldProtocol can allow login on 10x protocol. (11.00)
@@ -88,15 +88,15 @@ loginProtocolPort = 7171
 gameProtocolPort = 7172
 statusProtocolPort = 97172
 maxPlayers = 0
-serverName = "Crystal"
-serverMotd = "Welcome to the Crystal Server!"
+serverName = "Infernum"
+serverMotd = "Welcome to the Infernum World!"
 statusTimeout = 5 * 1000
 replaceKickOnLogin = true
 maxPacketsPerSecond = 25
-maxPlayersOnlinePerAccount = 1
-maxPlayersOutsidePZPerAccount = 1
-toggleMaxConnectionsByIP = false
-maxIPConnections = 3
+maxPlayersOnlinePerAccount = 4
+maxPlayersOutsidePZPerAccount = 4
+toggleMaxConnectionsByIP = true
+maxIPConnections = 4
 
 -- Player Concurrency Lock
 -- NOTE: togglePlayerLock blocks character logins during web transactions (marketplace, admin changes, character bazaar)
@@ -194,7 +194,7 @@ forgeMaxItemTier = 10
 forgeCostOneSliver = 20
 forgeSliverAmount = 3
 forgeCoreCost = 50
-forgeMaxDust = 225
+forgeMaxDust = 999
 forgeFusionDustCost = 100
 forgeConvergenceFusionDustCost = 130
 forgeTransferDustCost = 100
@@ -205,9 +205,9 @@ forgeTierLossReduction = 50
 forgeAmountMultiplier = 3
 forgeMinSlivers = 3
 forgeMaxSlivers = 7
-forgeInfluencedLimit = 300
+forgeInfluencedLimit = 3000
 forgeFiendishLimit = 4
-forgeFiendishIntervalType = "hour"
+forgeFiendishIntervalType = "minute"
 forgeFiendishIntervalTime = "1"
 forgeInfluencedIntervalType = "minute"
 forgeInfluencedIntervalTime = "30"
@@ -236,8 +236,8 @@ amplificationChanceFormulaC = 0.4
 -- Bestiary & Bosstiary system
 -- NOTE: bestiaryKillMultiplier, multiplier value of monster killed, default 1
 -- NOTE: bosstiaryKillMultiplier, multiplier value of boss killed, default 1
-bestiaryKillMultiplier = 1
-bosstiaryKillMultiplier = 1
+bestiaryKillMultiplier = 3
+bosstiaryKillMultiplier = 2
 bestiaryRateCharmShopPrice  = 1.0
 boostedBossSlot = true
 boostedBossLootBonus = 250
@@ -297,18 +297,18 @@ familiarTime = 30
 -- NOTE: partyShareRangeMultiplier: the range of the party share experience, default 3/2 (1.5)
 -- NOTE: advancedPartyProtection will nullfy the damage along your party members and their summons
 -- NOTE partyListMaxDistance set to 0 means no limit
-leavePartyOnDeath = false
-partyAutoShareExperience = true
+leavePartyOnDeath = true
+partyAutoShareExperience = false
 partyShareRangeMultiplier = 1.5
 partyShareLootBoosts = false
 partyShareLootBoostsDimishingFactor = 0.7
 experienceShareActivity = 2 * 60 * 1000
-advancedPartyProtection = false
+advancedPartyProtection = true
 partyListMaxDistance = 30
 
 -- Tibiadrome concoctions
-tibiadromeConcoctionCooldown = 24 * 60 * 60 -- 24 hours
-tibiadromeConcoctionDuration = 60 * 60 -- 1 hour
+tibiadromeConcoctionCooldown = 2 * 60 * 60 -- 2 hours
+tibiadromeConcoctionDuration = 1 * 60 * 60 -- 1 hours
 tibiadromeConcoctionTickType = "online" -- "online" | "experience"
 
 -- NOTE: Access only for Premium Account
@@ -330,10 +330,10 @@ onlyPremiumAccount = false
 -- NOTE: allowLureCreatures if true monsters can be lured far from spawn, if false they will despawn
 -- NOTE: blockRespawn if true players block monster respawns on their spot
 -- NOTE: enableOfflineTraining if false will disable offline training from beds only, set false at skill_trainer.lua if you want to completly disable the system
-autoLoot = false
-autoBank = false
+autoLoot = true
+autoBank = true
 toggleGoldPouchAllowAnything = false
-toggleGoldPouchQuickLootOnly = false
+toggleGoldPouchQuickLootOnly = true
 toggleTravelsFree = false
 buyAolCommandFee = 0
 teleportPlayerToVocationRoom = true
@@ -345,7 +345,7 @@ enablePlayerPutItemInAmmoSlot = false
 startStreakLevel = 0
 showLootsInBestiary = false
 minTownIdToBankTransferFromMain = 4
-allowLureCreatures = false
+allowLureCreatures = true
 blockRespawn = false
 enableOfflineTraining = true
 walkThroughPlayers = true
@@ -366,21 +366,21 @@ toggleSpecialTiles = false
 -- Cosmetics
 -- NOTE: enableSupportOutfit enable GODS and GMS to select support outfit (gamemaster, customer support or community manager)
 enableSupportOutfit = true
-unlockAllOutfits = false
-unlockAllMounts = false
-unlockAllFamiliars = false
+unlockAllOutfits = true
+unlockAllMounts = true
+unlockAllFamiliars = true
 
 -- Teleport summon
 -- Set to true will never remove the summon
-teleportSummons = false
+teleportSummons = true
 
 -- NOTE: true will allow the /reload command to be used
 -- NOTE: Using this script might cause unwanted changes
 -- This script forces a reload in the entire server, this means that everything that is stored in memory might stop to work properly and/or completely, this script should be used in test environments only
-allowReload = false
+allowReload = true
 
 -- Max players allowed on a dummy.
-maxAllowedOnADummy = 1
+maxAllowedOnADummy = 4
 
 -- Save interval per time
 -- NOTE: toggleSaveInterval: true = enable the save interval, false = disable the save interval
@@ -403,7 +403,7 @@ toggleImbuementNonAggressiveFightOnly = false
 -- NOTE: Only quests that are in the "freequests.lua" script table will work
 -- toggleFreeQuest = enable/disable the system
 -- freeQuestStage = if you add more quests to the table, change this value to run freeQuest again
-toggleFreeQuest = false
+toggleFreeQuest = true
 freeQuestStage = 1
 
 -- Deaths
@@ -420,8 +420,8 @@ halfLossMagicLevel = false
 -- fairFightTimeRange is last X seconds from which damage to player counts.
 -- NOTE: buyBlessCommandFee will add fee when player buy bless by command (!bless), active changing value between 1 and 100 (fee percent. ex: 3 = 3%, 30 = 30%)
 buyBlessCommandFee = 0
-inventoryGlowOnFiveBless = false
-adventurersBlessingLevel = 21
+inventoryGlowOnFiveBless = true
+adventurersBlessingLevel = 50
 fairFightTimeRange = 5 * 60 * 1000
 
 -- Houses
@@ -438,17 +438,17 @@ Setting this to false may pose risks; if a house is abandoned and contains a lar
 toggleCyclopediaHouseAuction = false
 daysToCloseBid = 7
 housePriceRentMultiplier = 0.0
-housePriceEachSQM = 1000
+housePriceEachSQM = 5000
 houseRentPeriod = "monthly"
 houseRentRate = 1.0
 houseOwnedByAccount = false
-houseBuyLevel = 100
-housePurchasedShowPrice = false
+houseBuyLevel = 250
+housePurchasedShowPrice = true
 houseLoseAfterInactivity = 30 -- days; 0 = never
 onlyInvitedCanMoveHouseItems = true
 togglehouseTransferOnRestart = true
-bedsOnlyPremium = true
-maxHousesLimit = 3
+bedsOnlyPremium = false
+maxHousesLimit = 5
 
 -- Item Usage
 timeBetweenActions = 200
@@ -463,7 +463,7 @@ timeAfterParalyze = 500
 -- NOTE: pushWhenAttacking: true = enable the push during attack, false = disable the push during attack
 pushDelay = 1000
 pushDistanceDelay = 1500
-pushWhenAttacking = false
+pushWhenAttacking = true
 
 -- UI Exhaustation (client actions)
 uiActionsDelay = 500
@@ -477,7 +477,7 @@ mapAuthor = ""
 
 -- Custom Map
 -- NOTE: toggleMapCustom set to true will load all maps in custom map folder
-toggleMapCustom = false
+toggleMapCustom = true
 
 -- Compressed Map
 -- NOTE: toggleCompressedMap must be true to load compressed .otbm maps (RME "Optimized map save")
@@ -489,7 +489,7 @@ toggleCompressedMap = true
 enableMarket = true
 marketOfferDuration = 30 * 24 * 60 * 60
 marketRefreshPricesInterval = 30
-premiumToCreateMarketOffer = true
+premiumToCreateMarketOffer = false
 checkExpiredMarketOffersEachMinutes = 60
 maxMarketOffersAtATimePerPlayer = 100
 toggleWebMarketOrders = true
@@ -514,9 +514,9 @@ charBazaarMaxDays = 28
 -- 8–16 — high-traffic servers with heavy market usage
 -- 1 — equivalent to the old single-connection behavior
 mysqlHost = "127.0.0.1"
-mysqlUser = "root"
-mysqlPass = "root"
-mysqlDatabase = "crystalserver"
+mysqlUser = "admin"
+mysqlPass = ""
+mysqlDatabase = "database"
 mysqlPort = 3306
 mysqlSock = ""
 passwordType = "sha1"
@@ -543,10 +543,10 @@ resetSessionsOnStartup = false
 -- NOTE: disableLegacyRaids: set to true to disable legacy XML raids
 -- NOTE: logPlayersStatements will log all player statements.
 allowChangeOutfit = true
-freePremium = false
+freePremium = true
 kickIdlePlayerAfterMinutes = 15
 maxMessageBuffer = 4
-classicAttackSpeed = false
+classicAttackSpeed = true
 showScriptsLogInConsole = false
 -- time to suppress negative conditions after being affected by them (ms)
 minDelayBetweenConditions = 0
@@ -585,21 +585,21 @@ combatChainSkillFormulaWandsAndRods = 1.0
 
 -- Spells
 toggleLearnSpells = false
-emoteSpells = false
-spellNameInsteadOfWords = false
+emoteSpells = true
+spellNameInsteadOfWords = true
 
 -- Exiva Restrictions
 -- NOTE: exivaRestrictionsOnlyOptionalWorlds = true to enable exiva restrictions only on optional worlds
 -- NOTE: maxExivaWhitelist = maximum number of players that can be whitelisted for exiva
-exivaRestrictionsOnlyOptionalWorlds = true
+exivaRestrictionsOnlyOptionalWorlds = false
 maxExivaWhitelist = 100
 
 -- Global server Save
 -- NOTE: globalServerSaveNotifyDuration in minutes
 globalServerSaveNotifyMessage = true
 globalServerSaveNotifyDuration = 5
-globalServerSaveCleanMap = false
-globalServerSaveClose = false
+globalServerSaveCleanMap = true
+globalServerSaveClose = true
 globalServerSaveShutdown = true
 globalServerSaveTime = "06:00:00"
 
@@ -615,14 +615,14 @@ sortLootByChance = false
 -- NOTE: rateWeaponProficiency multiplies Weapon Proficiency experience gained from kills
 -- To configure rates see file data/stages.lua
 -- lowLevelBonusExp works up to level 50
-rateUseStages = false
+rateUseStages = true
 lowLevelBonusExp = 50
-rateExp = 1
-rateSkill = 1
-rateLoot = 1
-rateMagic = 1
+rateExp = 100
+rateSkill = 10
+rateLoot = 4
+rateMagic = 10
 rateSpawn = 1
-rateWeaponProficiency = 1
+rateWeaponProficiency = 2
 
 -- Killing in the name of Quest
 rateKillingInTheNameOfPoints = 1
@@ -639,8 +639,8 @@ rateSoulRegenSpeed = 1.0
 rateSpellCooldown = 1.0
 
 rateAttackSpeed = 1.0
-rateOfflineTrainingSpeed = rateAttackSpeed
-rateExerciseTrainingSpeed = rateAttackSpeed
+rateOfflineTrainingSpeed = 2.0
+rateExerciseTrainingSpeed = 3.0
 
 -- Monster rates
 rateMonsterHealth = 1.0
@@ -671,24 +671,24 @@ dropSurpriseBagsFromMonsters = false
 -- Stamina
 staminaSystem = true
 timeToRegenMinuteStamina = 3 * 60
-timeToRegenMinutePremiumStamina = 6 * 60
+timeToRegenMinutePremiumStamina = 2 * 60
 
 -- Stamina in trainers
-staminaTrainer = false
-staminaTrainerDelay = 5
+staminaTrainer = true
+staminaTrainerDelay = 2
 staminaTrainerGain = 1
 
 -- Stamina in protect zone
-staminaPz = false
-staminaOrangeDelay = 1
-staminaGreenDelay = 5
+staminaPz = true
+staminaOrangeDelay = 2
+staminaGreenDelay = 3
 staminaPzGain = 1
 
 -- Mounts
 -- NOTE: set mountSounds to true will display onomatopoeia creature message from your selected mount
-playerAlwaysLoginMounted = false
-toggleMountInProtectionZone = false
-mountSounds = false
+playerAlwaysLoginMounted = true
+toggleMountInProtectionZone = true
+mountSounds = true
 
 -- Scripts
 warnUnsafeScripts = true
@@ -702,9 +702,9 @@ defaultPriority = "high"
 startupDatabaseOptimization = true
 
 -- Status server information
-ownerName = "Tryller"
-ownerEmail = "@gmail.com"
-url = "https://github.com/zimbadev/crystalserver"
+ownerName = "[ADM] Killing"
+ownerEmail = "gzdiaz1012@gmail.com"
+url = "https://fentebra-global.com"
 
 -- Sends Discord webhook notifications on startup, raids and shutdown.
 -- The URL layout is https://discord.com/api/webhooks/:id/:token
@@ -726,13 +726,13 @@ discordWebhookDelayMs = 1000
 -- 		If you use 'vipFamiliarTimeCooldownReduction' greater than half of 'familiarTime', it will get the highest possible value, in this case 15
 -- NOTE: GainCoin function, please configure script: data-global/scripts/globalevents/vip/online_coins.lua
 -- NOTE: GainToken function, please configure script: data-global/scripts/globalevents/vip/online_tokens.lua
-vipSystemEnabled = false
-vipBonusExp = 0
-vipBonusLoot = 0
-vipBonusSkill = 0
+vipSystemEnabled = true
+vipBonusExp = 25
+vipBonusLoot = 10
+vipBonusSkill = 15
 vipAutoLootVipOnly = false
-vipStayOnline = false
-vipFamiliarTimeCooldownReduction = 0
+vipStayOnline = true
+vipFamiliarTimeCooldownReduction = 10
 vipKeepHouse = false
 
 -- NOTE: set rewardChestCollectEnabled to true to enable the reward collect system
