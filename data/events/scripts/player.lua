@@ -48,6 +48,19 @@ local configPush = {
 
 local pushDelay = {}
 
+-- Voucher system bonus multipliers (must match Voucher.Types in data/libs/functions/voucher.lua)
+local VOUCHER_MULTIPLIERS = { exp = 1.10, skill = 1.15, loot = 1.25 }
+local function getVoucherMultiplier(player, kind)
+	local voucher = player:kv():scoped("voucher"):get("state")
+	if type(voucher) ~= "table" or voucher.status ~= "active" or voucher.type ~= kind then
+		return 1
+	end
+	if (tonumber(voucher.expiresAt) or 0) <= os.time() then
+		return 1
+	end
+	return VOUCHER_MULTIPLIERS[kind] or 1
+end
+
 local function antiPush(player, item, count, fromPosition, toPosition, fromCylinder, toCylinder)
 	if not player then
 		return false
@@ -624,7 +637,7 @@ function Player:onGainExperience(target, exp, rawExp)
 	local baseRateExp = self:getFinalBaseRateExperience()
 
 	-- Return final experience value
-	return (exp * (1 + xpBoostPercent / 100 + lowLevelBonusExp / 100)) * staminaBonusXp * baseRateExp
+	return (exp * (1 + xpBoostPercent / 100 + lowLevelBonusExp / 100)) * staminaBonusXp * baseRateExp * getVoucherMultiplier(self, "exp")
 end
 
 function Player:onLoseExperience(exp)
@@ -664,7 +677,7 @@ function Player:onGainSkillTries(skill, tries)
 	end
 
 	-- Calculate and return the final experience gain
-	return tries * skillRate
+	return tries * skillRate * getVoucherMultiplier(self, "skill")
 end
 
 function Player:onCombat(target, item, primaryDamage, primaryType, secondaryDamage, secondaryType)

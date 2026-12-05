@@ -581,6 +581,16 @@ function Player:calculateLootFactor(monster)
 		suffix = string.format("vip bonus %d%%", math.floor(vipBoost * 100 + 0.5))
 	end
 
+	-- Voucher loot bonus
+	if Voucher then
+		local voucherMult = Voucher.getMultiplier(self, "loot")
+		if voucherMult > 1 then
+			factor = factor * voucherMult
+			local voucherSuffix = string.format("voucher bonus %d%%", math.floor((voucherMult - 1) * 100 + 0.5))
+			suffix = string.len(suffix) > 0 and (suffix .. " + " .. voucherSuffix) or voucherSuffix
+		end
+	end
+
 	return {
 		factor = factor,
 		msgSuffix = suffix,
